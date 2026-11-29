@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -18,6 +19,24 @@ function weatherHazardFamily(condition as Number?) as Number {
         case 36: case 37: case 38: case 41: case 42: return condition;
     }
     return 0;
+}
+
+function weatherShortHazardLabel(family as Number) as String? {
+    switch (family) {
+        case 5: return Application.loadResource(Rez.Strings.HAZARD_SHORT_WIND) as String;
+        case 6: return Application.loadResource(Rez.Strings.HAZARD_SHORT_STORM) as String;
+        case 8: return Application.loadResource(Rez.Strings.HAZARD_SHORT_FOG) as String;
+        case 10: return Application.loadResource(Rez.Strings.HAZARD_SHORT_HAIL) as String;
+        case 21: return Application.loadResource(Rez.Strings.HAZARD_SHORT_RAIN_SNOW) as String;
+        case 30: return Application.loadResource(Rez.Strings.HAZARD_SHORT_DUST) as String;
+        case 34: return Application.loadResource(Rez.Strings.HAZARD_SHORT_ICE) as String;
+        case 36: return Application.loadResource(Rez.Strings.HAZARD_SHORT_SQUALL) as String;
+        case 37: return Application.loadResource(Rez.Strings.HAZARD_SHORT_SANDSTORM) as String;
+        case 38: return Application.loadResource(Rez.Strings.HAZARD_SHORT_VOLCANIC_ASH) as String;
+        case 41: return Application.loadResource(Rez.Strings.HAZARD_SHORT_HURRICANE) as String;
+        case 42: return Application.loadResource(Rez.Strings.HAZARD_SHORT_TROPICAL_STORM) as String;
+    }
+    return null;
 }
 
 // Garmin and older snapshots use [UTC timestamp, condition] rows. Compact snapshots

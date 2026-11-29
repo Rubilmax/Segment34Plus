@@ -421,8 +421,17 @@
     <string id="settings_cgm_glucose_trend" scope="settings">CGM Glucemia + Tendencia</string>
     <string id="settings_cgm_age" scope="settings">CGM Edad (minutos)</string>
     <string id="WEATHER_STORM">TORMENTA</string>
-    <string id="HAZARD_SANDSTORM">TORM. ARENA</string>
-    <string id="HAZARD_VOLCANIC_ASH">CENIZA VOLC.</string>
-    <string id="HAZARD_TROPICAL_STORM">TORM. TROP.</string>
+    <string id="HAZARD_SHORT_WIND">VIENTO</string>
+    <string id="HAZARD_SHORT_STORM">TORM.</string>
+    <string id="HAZARD_SHORT_FOG">NIEBLA</string>
+    <string id="HAZARD_SHORT_HAIL">GRANIZO</string>
+    <string id="HAZARD_SHORT_RAIN_SNOW">LLU./NIEVE</string>
+    <string id="HAZARD_SHORT_DUST">POLVO</string>
+    <string id="HAZARD_SHORT_ICE">HIELO</string>
+    <string id="HAZARD_SHORT_SQUALL">TURBON.</string>
+    <string id="HAZARD_SHORT_SANDSTORM">T. ARENA</string>
+    <string id="HAZARD_SHORT_VOLCANIC_ASH">CEN. VOLC.</string>
+    <string id="HAZARD_SHORT_HURRICANE">HURACÁN</string>
+    <string id="HAZARD_SHORT_TROPICAL_STORM">T. TROP.</string>
     <string id="settings_wind_precipitation_uv_humidity" scope="settings">Viento, sensación mín-máx del día, UV, humedad</string>
 </strings>

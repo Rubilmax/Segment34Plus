@@ -419,8 +419,17 @@
     <string id="settings_wind_precipitation_uv_humidity" scope="settings">Wind, gefühlte Tagestemperatur Min-Max, UV-Index, Feuchtigkeit</string>
     <string id="settings_degree_only" scope="settings">° (nur Grad)</string>
     <string id="WEATHER_STORM">STURM</string>
-    <string id="HAZARD_SANDSTORM">SANDSTURM</string>
-    <string id="HAZARD_VOLCANIC_ASH">VULK. ASCHE</string>
-    <string id="HAZARD_TROPICAL_STORM">TROP. STURM</string>
+    <string id="HAZARD_SHORT_WIND">WIND</string>
+    <string id="HAZARD_SHORT_STORM">STURM</string>
+    <string id="HAZARD_SHORT_FOG">NEBEL</string>
+    <string id="HAZARD_SHORT_HAIL">HAGEL</string>
+    <string id="HAZARD_SHORT_RAIN_SNOW">SCHNEEREG.</string>
+    <string id="HAZARD_SHORT_DUST">STAUB</string>
+    <string id="HAZARD_SHORT_ICE">EIS</string>
+    <string id="HAZARD_SHORT_SQUALL">BÖEN</string>
+    <string id="HAZARD_SHORT_SANDSTORM">SANDST.</string>
+    <string id="HAZARD_SHORT_VOLCANIC_ASH">VULK. ASCHE</string>
+    <string id="HAZARD_SHORT_HURRICANE">HURRIKAN</string>
+    <string id="HAZARD_SHORT_TROPICAL_STORM">TROP. STURM</string>
     <string id="settings_weather_conditions_feelslike_forecast" scope="settings">Gefahrenwetter, Start-Endzeit</string>
 </strings>

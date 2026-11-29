@@ -422,8 +422,17 @@
     <string id="settings_cgm_glucose_trend" scope="settings">CGM Glycémie + Tendance</string>
     <string id="settings_cgm_age" scope="settings">CGM Âge (minutes)</string>
     <string id="WEATHER_STORM">ORAGE</string>
-    <string id="HAZARD_SANDSTORM">TEMP. SABLE</string>
-    <string id="HAZARD_VOLCANIC_ASH">CENDRES VOLC.</string>
-    <string id="HAZARD_TROPICAL_STORM">TEMP. TROP.</string>
+    <string id="HAZARD_SHORT_WIND">VENT</string>
+    <string id="HAZARD_SHORT_STORM">ORAGE</string>
+    <string id="HAZARD_SHORT_FOG">BROUIL.</string>
+    <string id="HAZARD_SHORT_HAIL">GRÊLE</string>
+    <string id="HAZARD_SHORT_RAIN_SNOW">PL./NEIGE</string>
+    <string id="HAZARD_SHORT_DUST">POUSS.</string>
+    <string id="HAZARD_SHORT_ICE">GLACE</string>
+    <string id="HAZARD_SHORT_SQUALL">GRAIN</string>
+    <string id="HAZARD_SHORT_SANDSTORM">TEMP. SABLE</string>
+    <string id="HAZARD_SHORT_VOLCANIC_ASH">CEND. VOLC.</string>
+    <string id="HAZARD_SHORT_HURRICANE">OURAGAN</string>
+    <string id="HAZARD_SHORT_TROPICAL_STORM">TEMP. TROP.</string>
     <string id="settings_wind_precipitation_uv_humidity" scope="settings">Vent, ressenti min-max du jour, UV, humidité</string>
 </strings>

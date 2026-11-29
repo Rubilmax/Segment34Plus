@@ -423,8 +423,17 @@
     <string id="settings_cgm_glucose_trend" scope="settings">CGM Glicemia + Tendenza</string>
     <string id="settings_cgm_age" scope="settings">CGM Età (minuti)</string>
     <string id="WEATHER_STORM">TEMPORALE</string>
-    <string id="HAZARD_SANDSTORM">TEMP. SABBIA</string>
-    <string id="HAZARD_VOLCANIC_ASH">CENERE VULC.</string>
-    <string id="HAZARD_TROPICAL_STORM">TEMP. TROP.</string>
+    <string id="HAZARD_SHORT_WIND">VENTO</string>
+    <string id="HAZARD_SHORT_STORM">TEMPOR.</string>
+    <string id="HAZARD_SHORT_FOG">NEBBIA</string>
+    <string id="HAZARD_SHORT_HAIL">GRAND.</string>
+    <string id="HAZARD_SHORT_RAIN_SNOW">PIOG./NEVE</string>
+    <string id="HAZARD_SHORT_DUST">POLVERE</string>
+    <string id="HAZARD_SHORT_ICE">GHIACC.</string>
+    <string id="HAZARD_SHORT_SQUALL">BURR.</string>
+    <string id="HAZARD_SHORT_SANDSTORM">T. SABBIA</string>
+    <string id="HAZARD_SHORT_VOLCANIC_ASH">CEN. VULC.</string>
+    <string id="HAZARD_SHORT_HURRICANE">URAGANO</string>
+    <string id="HAZARD_SHORT_TROPICAL_STORM">T. TROP.</string>
     <string id="settings_wind_precipitation_uv_humidity" scope="settings">Vento, percepita min-max del giorno, UV, umidità</string>
 </strings>

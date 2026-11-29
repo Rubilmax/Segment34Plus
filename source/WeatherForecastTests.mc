@@ -98,10 +98,39 @@ class HazardForecastTestView extends Segment34View {
             saturday + ": " + rain + " 14-18H", sunday + ": " + rain + " 14-18H"];
         Test.assertEqual(wide.size(), expected.size() + 1);
         for (var i = 0; i < expected.size(); i++) {
-            Test.assertEqual(formatHazardForecastPage(windows, wide[i], wide[i + 1], 0, 7200), expected[i]);
+            Test.assertEqual(formatHazardForecastPage(windows, wide[i], wide[i + 1], 0, 7200, null), expected[i]);
         }
         var overnight = [3, 20 * 3600, 25 * 3600];
-        Test.assertEqual(formatHazardForecastPage(overnight, 0, 3, 23 * 3600, 7200), rain + " 22-3H");
+        Test.assertEqual(formatHazardForecastPage(overnight, 0, 3, 23 * 3600, 7200, null), rain + " 22-3H");
+    }
+
+    function checkFitting(dc as Graphics.Dc) as Void {
+        var friday = Application.loadResource(Rez.Strings.DAY_OF_WEEK_FRI) as String;
+        var ash = Application.loadResource(Rez.Strings.WEATHER_38) as String;
+        var shortAsh = Application.loadResource(Rez.Strings.HAZARD_SHORT_VOLCANIC_ASH) as String;
+        var full = friday + ": " + ash + " 14-18H";
+        var short = friday + ": " + shortAsh + " 14-18H";
+        var windows = [38, 36 * 3600, 40 * 3600, 38, 44 * 3600, 46 * 3600];
+
+        var fonts = smallDataHeight > 13 ? [fontSmallData, fontBattery, getCompactFont()] : [fontSmallData, getCompactFont()];
+        for (var i = 0; i < fonts.size(); i++) {
+            var font = fonts[i];
+            var fullWidth = dc.getTextWidthInPixels(full, font);
+            var fullFit = fitHazardForecastPage(dc, fullWidth, windows, 0, WEATHER_HAZARD_WINDOW_WIDTH, 0, 7200);
+            Test.assertEqual(fullFit[1], full);
+            Test.assertEqual(dc.getTextWidthInPixels(full, fullFit[0]), fullWidth);
+
+            var shortWidth = dc.getTextWidthInPixels(short, font);
+            var shortFit = fitHazardForecastPage(dc, shortWidth, windows, 0, WEATHER_HAZARD_WINDOW_WIDTH, 0, 7200);
+            Test.assertEqual(shortFit[1], short);
+            Test.assertEqual(dc.getTextWidthInPixels(short, shortFit[0]), shortWidth);
+        }
+
+        var pair = short + " 22-0H";
+        var pairWidth = dc.getTextWidthInPixels(pair, fontSmallData);
+        Test.assertEqual(buildHazardForecastPages(dc, pairWidth - 1, 0, 7200, windows)[1], WEATHER_HAZARD_WINDOW_WIDTH);
+        Test.assertEqual(buildHazardForecastPages(dc, pairWidth, 0, 7200, windows)[1], windows.size());
+        Test.assertEqual(fitHazardForecastPage(dc, pairWidth, windows, 0, windows.size(), 0, 7200)[1], pair);
     }
 }
 
@@ -112,6 +141,7 @@ function hazardForecastFitsCompleteIntervals(logger as Test.Logger) as Boolean {
         : new Graphics.BufferedBitmap(options);
     var view = new HazardForecastTestView();
     view.checkPacking(bitmap.getDc());
+    view.checkFitting(bitmap.getDc());
     return true;
 }
 

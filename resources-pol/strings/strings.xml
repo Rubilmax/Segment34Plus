@@ -422,8 +422,17 @@
     <string id="settings_cgm_glucose_trend" scope="settings">CGM Glukoza + Tendencja</string>
     <string id="settings_cgm_age" scope="settings">CGM Wiek (minuty)</string>
     <string id="WEATHER_STORM">BURZA</string>
-    <string id="HAZARD_SANDSTORM">B. PIASKOWA</string>
-    <string id="HAZARD_VOLCANIC_ASH">POPIÓŁ WULK.</string>
-    <string id="HAZARD_TROPICAL_STORM">B. TROPIK.</string>
+    <string id="HAZARD_SHORT_WIND">WIATR</string>
+    <string id="HAZARD_SHORT_STORM">BURZA</string>
+    <string id="HAZARD_SHORT_FOG">MGŁA</string>
+    <string id="HAZARD_SHORT_HAIL">GRAD</string>
+    <string id="HAZARD_SHORT_RAIN_SNOW">DESZ./ŚN.</string>
+    <string id="HAZARD_SHORT_DUST">KURZ</string>
+    <string id="HAZARD_SHORT_ICE">LÓD</string>
+    <string id="HAZARD_SHORT_SQUALL">SZKWAŁ</string>
+    <string id="HAZARD_SHORT_SANDSTORM">B. PIASK.</string>
+    <string id="HAZARD_SHORT_VOLCANIC_ASH">POP. WULK.</string>
+    <string id="HAZARD_SHORT_HURRICANE">HURAGAN</string>
+    <string id="HAZARD_SHORT_TROPICAL_STORM">B. TROP.</string>
     <string id="settings_wind_precipitation_uv_humidity" scope="settings">Wiatr, dzienna odczuwalna min-maks, UV, wilgotność</string>
 </strings>

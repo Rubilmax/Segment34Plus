@@ -458,7 +458,16 @@
     <string id="settings_cgm_glucose_trend" scope="settings">CGM Glucose + Trend</string>
     <string id="settings_cgm_age" scope="settings">CGM Age (minutes)</string>
     <string id="WEATHER_STORM">STORM</string>
-    <string id="HAZARD_SANDSTORM">SANDSTORM</string>
-    <string id="HAZARD_VOLCANIC_ASH">VOLC. ASH</string>
-    <string id="HAZARD_TROPICAL_STORM">TROP. STORM</string>
+    <string id="HAZARD_SHORT_WIND">WIND</string>
+    <string id="HAZARD_SHORT_STORM">STORM</string>
+    <string id="HAZARD_SHORT_FOG">FOG</string>
+    <string id="HAZARD_SHORT_HAIL">HAIL</string>
+    <string id="HAZARD_SHORT_RAIN_SNOW">RAIN/SNOW</string>
+    <string id="HAZARD_SHORT_DUST">DUST</string>
+    <string id="HAZARD_SHORT_ICE">ICE</string>
+    <string id="HAZARD_SHORT_SQUALL">SQUALL</string>
+    <string id="HAZARD_SHORT_SANDSTORM">SANDST.</string>
+    <string id="HAZARD_SHORT_VOLCANIC_ASH">VOLC. ASH</string>
+    <string id="HAZARD_SHORT_HURRICANE">HURRIC.</string>
+    <string id="HAZARD_SHORT_TROPICAL_STORM">TROP. STORM</string>
 </strings>

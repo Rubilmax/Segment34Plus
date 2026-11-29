@@ -3283,20 +3283,12 @@ class Segment34View extends WatchUi.WatchFace {
         return forecastUtcOffsetSeconds != null ? forecastUtcOffsetSeconds as Number : System.getClockTime().timeZoneOffset;
     }
 
-    hidden function hazardForecastLabel(family as Number) as String {
-        switch (family) {
-            case 6: return Application.loadResource(Rez.Strings.WEATHER_STORM) as String;
-            case 37: return Application.loadResource(Rez.Strings.HAZARD_SANDSTORM) as String;
-            case 38: return Application.loadResource(Rez.Strings.HAZARD_VOLCANIC_ASH) as String;
-            case 42: return Application.loadResource(Rez.Strings.HAZARD_TROPICAL_STORM) as String;
-        }
-        return Application.loadResource(cachedWeatherResIds[family] as ResourceId) as String;
-    }
-
-    hidden function formatHazardForecastPage(windows as Array, index as Number, end as Number, now as Number, offset as Number) as String {
+    hidden function formatHazardForecastPage(windows as Array, index as Number, end as Number, now as Number, offset as Number, shortLabel as String?) as String {
+        var family = windows[index] as Number;
         var start = windows[index + 1] as Number;
         var day = weatherProviderGetLocalDayStart(start, offset);
-        var text = hazardForecastLabel(windows[index] as Number);
+        var resource = family == 6 ? Rez.Strings.WEATHER_STORM : cachedWeatherResIds[family] as ResourceId;
+        var text = shortLabel == null ? Application.loadResource(resource) as String : shortLabel;
         if (day > weatherProviderGetLocalDayStart(now, offset)) {
             var weekday = Gregorian.utcInfo(new Time.Moment(day), Time.FORMAT_SHORT).day_of_week as Number;
             text = dayName(weekday) + ": " + text;
@@ -3305,6 +3297,28 @@ class Segment34View extends WatchUi.WatchFace {
             text += " " + weatherFormatHazardHours(windows[i + 1] as Number, windows[i + 2] as Number, offset);
         }
         return text;
+    }
+
+    hidden function fitHazardForecastPage(dc as Dc, width as Number, windows as Array, start as Number, end as Number, now as Number, offset as Number) as [FontResource, String] {
+        var full = formatHazardForecastPage(windows, start, end, now, offset, null);
+        var short = null as String?;
+        var font = fontSmallData;
+        for (var size = 0; size < 3; size++) {
+            if (size == 1) {
+                if (smallDataHeight <= 13) { continue; }
+                font = fontBattery;
+            } else if (size == 2) {
+                font = getCompactFont();
+            }
+
+            if (dc.getTextWidthInPixels(full, font) <= width) { return [font, full]; }
+            if (size == 0) {
+                var label = weatherShortHazardLabel(windows[start] as Number);
+                if (label != null) { short = formatHazardForecastPage(windows, start, end, now, offset, label); }
+            }
+            if (short != null && dc.getTextWidthInPixels(short, font) <= width) { return [font, short]; }
+        }
+        return [font, shortenText(dc, font, short == null ? full : short, width)];
     }
 
     hidden function buildHazardForecastPages(dc as Dc, width as Number, now as Number, offset as Number, windows as Array) as Array<Number> {
@@ -3321,9 +3335,14 @@ class Segment34View extends WatchUi.WatchFace {
             for (var count = 1; count < 3 && next < windows.size(); count++) {
                 var nextStart = windows[next + 1] as Number;
                 if (windows[next] != family || weatherProviderGetLocalDayStart(nextStart, offset) != day) { break; }
-                if (text == null) { text = formatHazardForecastPage(windows, index, next, now, offset); }
+                if (text == null) { text = formatHazardForecastPage(windows, index, next, now, offset, null); }
                 var candidate = text + " " + weatherFormatHazardHours(nextStart, windows[next + 2] as Number, offset);
-                if (dc.getTextWidthInPixels(candidate, fontSmallData) > width) { break; }
+                if (dc.getTextWidthInPixels(candidate, fontSmallData) > width) {
+                    var label = weatherShortHazardLabel(family);
+                    if (label == null) { break; }
+                    candidate = formatHazardForecastPage(windows, index, next + WEATHER_HAZARD_WINDOW_WIDTH, now, offset, label);
+                    if (dc.getTextWidthInPixels(candidate, fontSmallData) > width) { break; }
+                }
                 text = candidate;
                 next += WEATHER_HAZARD_WINDOW_WIDTH;
             }
@@ -3388,13 +3407,13 @@ class Segment34View extends WatchUi.WatchFace {
             var start = pages == null ? page * WEATHER_HAZARD_WINDOW_WIDTH : pages[page];
             var end = pages == null ? start + WEATHER_HAZARD_WINDOW_WIDTH : pages[page + 1];
             var offset = getForecastUtcOffset();
-            var text = formatHazardForecastPage(windows, start, end, now, offset);
             var width = 2 * weatherLineHalfWidth(y);
-            font = fontForWidth(dc, fontSmallData, text, width, 0);
+            var fitted = fitHazardForecastPage(dc, width, windows, start, end, now, offset);
+            font = fitted[0];
             state[1] = page;
             state[2] = cacheWeatherFont(font);
             state[3] = y + (dc.getFontHeight(fontSmallData) - dc.getFontHeight(font)) / 2;
-            state[4] = dc.getTextWidthInPixels(text, font) <= width ? text : shortenText(dc, font, text, width);
+            state[4] = fitted[1];
             state[5] = weatherHazardDayColor(windows[start + 1] as Number, now, offset);
         }
         var content = state[4] as String;
