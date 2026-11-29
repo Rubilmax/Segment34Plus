@@ -3297,7 +3297,7 @@ class Segment34View extends WatchUi.WatchFace {
         var start = windows[index + 1] as Number;
         var day = weatherProviderGetLocalDayStart(start, offset);
         var text = hazardForecastLabel(windows[index] as Number);
-        if (day != weatherProviderGetLocalDayStart(now, offset)) {
+        if (day > weatherProviderGetLocalDayStart(now, offset)) {
             var weekday = Gregorian.utcInfo(new Time.Moment(day), Time.FORMAT_SHORT).day_of_week as Number;
             text = dayName(weekday) + ": " + text;
         }

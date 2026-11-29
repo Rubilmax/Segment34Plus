@@ -80,8 +80,11 @@ class HazardForecastTestView extends Segment34View {
         var rain = Application.loadResource(Rez.Strings.WEATHER_3) as String;
         var storm = Application.loadResource(Rez.Strings.WEATHER_STORM) as String;
         var friday = Application.loadResource(Rez.Strings.DAY_OF_WEEK_FRI) as String;
+        var saturday = Application.loadResource(Rez.Strings.DAY_OF_WEEK_SAT) as String;
+        var sunday = Application.loadResource(Rez.Strings.DAY_OF_WEEK_SUN) as String;
         var windows = [3, 3600, 7200, 3, 14400, 25200, 3, 28800, 32400,
-            3, 72000, 75600, 3, 79200, 82800, 6, 93600, 97200, 3, 104400, 108000];
+            3, 72000, 75600, 3, 79200, 82800, 6, 93600, 97200, 3, 104400, 108000,
+            3, 60 * 3600, 64 * 3600, 3, 84 * 3600, 88 * 3600];
         var pair = rain + " 3-4H 6-9H";
         var pairWidth = dc.getTextWidthInPixels(pair, fontSmallData);
         var narrow = buildHazardForecastPages(dc, pairWidth - 1, 0, 7200, windows);
@@ -91,11 +94,14 @@ class HazardForecastTestView extends Segment34View {
 
         var wide = buildHazardForecastPages(dc, 600, 0, 7200, windows);
         var expected = [pair + " 10-11H", rain + " 22-23H", friday + ": " + rain + " 0-1H",
-            friday + ": " + storm + " 4-5H", friday + ": " + rain + " 7-8H"];
+            friday + ": " + storm + " 4-5H", friday + ": " + rain + " 7-8H",
+            saturday + ": " + rain + " 14-18H", sunday + ": " + rain + " 14-18H"];
         Test.assertEqual(wide.size(), expected.size() + 1);
         for (var i = 0; i < expected.size(); i++) {
             Test.assertEqual(formatHazardForecastPage(windows, wide[i], wide[i + 1], 0, 7200), expected[i]);
         }
+        var overnight = [3, 20 * 3600, 25 * 3600];
+        Test.assertEqual(formatHazardForecastPage(overnight, 0, 3, 23 * 3600, 7200), rain + " 22-3H");
     }
 }
 
